@@ -1,65 +1,54 @@
-# 📬 Email Campaign Manager — Selling MVP  
+# mvp-email-campaign-manager
 
-Демонстрационная панель управления email‑рассылками. 75–80% готовности:  
-клиент видит живой дашборд, мы подключаем реальный SMTP/ESP после оплаты.
+> Email campaign management dashboard — delivery metrics, automation funnel, inbox monitor, and template library. Backend script included for SendGrid + IMAP integration.
 
-## 🚀 Что уже реализовано
+A Next.js frontend paired with a Python backend script. The UI shows a live-looking campaign dashboard; the `email_campaign_manager.py` script handles real SMTP/ESP sending via SendGrid and monitors replies over IMAP.
 
-- **Дашборд кампании**: доставка, открытия, CTR, динамика на графиках  
-- **Автоворонка**: визуальная схема письма → follow-up → напоминание  
-- **Inbox мониторинг**: список входящих ответов, метки (лид/вопрос/отписка)  
-- **Библиотека шаблонов**: ротация 5/10/15/20 отправок  
-- **Настройки интеграций**: чек-лист по SendGrid/Mailgun/AWS SES  
-- **Backend скрипт** `email_campaign_manager.py` с API SendGrid + IMAP мониторингом
+## Features
 
-## 🔧 Что остаётся подключить (доп. работа)
+- **Campaign dashboard** — delivery rate, open rate, CTR, and time-series charts
+- **Automation funnel** — visual flow: initial send → follow-up → reminder
+- **Inbox monitor** — incoming replies tagged as lead / question / unsubscribe
+- **Template library** — 5 / 10 / 15 / 20-send rotation variants
+- **Integration checklist** — SendGrid, Mailgun, and AWS SES setup guide
+- **Python backend** — `email_campaign_manager.py` with SendGrid API + IMAP polling
 
-| Задача | Описание | Срок |
-| ------ | -------- | ---- |
-| Подключение ESP | API-ключи, доменная подпись, warm-up адресов | 1–2 дня |
-| CRM/Telegram webhooks | Передача лидов в Bitrix24 / Slack / Telegram | 1 день |
-| Расширенный отчёт | BigQuery / ClickHouse + PowerBI / Metabase | 2–3 дня |
-| Автоответы | Настройка шаблонов ответов + сценарии | 1 день |
+## Tech Stack
 
-## 🗂️ Структура
+| Layer | Technology |
+|-------|-----------|
+| Frontend | Next.js 14, React, Recharts |
+| Backend script | Python, SendGrid API, IMAP |
+| Styling | CSS Modules |
+| Deployment | Vercel (frontend) |
 
-```
-email-campaign-manager/
-├── pages/                # Next.js страницы (Dash, Campaigns, Templates, Settings)
-├── src/components/       # UI-виджеты (графики, inbox, карточки)
-├── src/mock-data/        # Моковые данные для демо
-├── src/styles/global.css # Оформление
-├── package.json          # Next.js 14 + Recharts
-└── README.md
-```
-
-## ▶️ Запуск (Next.js)
+## Getting Started
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm run build   # сборка для Vercel
+npm run dev   # http://localhost:3000
 ```
 
-## 🧠 Скрипт кампаний
+To enable real sending, configure the Python backend:
 
-Файл `email_campaign_manager.py` уже реализует:
-
-```python
-async def main():
-    manager = EmailCampaignManager()
-    await manager.send_campaign_emails("contacts.csv")
-    await manager.monitor_replies(
-        email_account="sales@brand.dev",
-        password="app_password"
-    )
+```bash
+cd backend
+pip install -r requirements.txt
+cp .env.example .env   # add SENDGRID_API_KEY, IMAP credentials
+python email_campaign_manager.py
 ```
 
-Подключаем SendGrid/Mailgun/AWS SES, Cron (Cloud Run / Railway) и CI/CD.
+## Project Structure
 
----
+```
+├── pages/                  # Dashboard, Campaigns, Templates, Settings
+├── src/
+│   ├── components/         # Charts, inbox table, template cards
+│   └── mock-data/          # Demo data for UI
+└── backend/
+    └── email_campaign_manager.py
+```
 
-**Продвинутые апселлы**: персонализация контента, AMP for Email, deliverability‑аудит, интеграция с WhatsApp/SMS, стратегический контракт на 3–6 месяцев.  
+## License
 
-Сгенерировано Agent B специально для «продающего» MVP 🚀
-
+MIT
